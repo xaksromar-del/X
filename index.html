@@ -1,0 +1,535 @@
+import React from 'react';
+import { Shield, Lock, Key, AlertTriangle, CheckCircle, XCircle, Download, Zap, Database, Server, Sparkles, TrendingUp, Code, FileText, Target } from 'lucide-react';
+
+export default function AuthGuide() {
+  const handleDownload = () => {
+    window.print();
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+      {/* Header */}
+      <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white p-8 shadow-2xl print:shadow-none relative overflow-hidden">
+        <div className="absolute inset-0 bg-black opacity-10"></div>
+        <div className="max-w-4xl mx-auto relative z-10">
+          <div className="flex items-center gap-4 mb-4">
+            <div className="bg-white/20 backdrop-blur-sm p-3 rounded-xl">
+              <Shield className="w-12 h-12" />
+            </div>
+            <div>
+              <h1 className="text-5xl font-bold mb-1">API Authentication Guide</h1>
+              <p className="text-purple-100 text-lg flex items-center gap-2">
+                <Sparkles className="w-5 h-5" />
+                Basic Auth, Bearer Tokens & JWT Explained
+              </p>
+            </div>
+          </div>
+          <button 
+            onClick={handleDownload}
+            className="mt-6 bg-white text-purple-600 px-8 py-3 rounded-xl font-bold hover:bg-purple-50 transition shadow-lg flex items-center gap-3 print:hidden hover:scale-105 transform"
+          >
+            <Download className="w-5 h-5" />
+            Download PDF
+          </button>
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto p-8 print:p-4">
+        
+        {/* Executive Summary */}
+        <section className="bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-xl p-8 mb-8 print:shadow-none print:mb-4 border border-blue-100">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+            <div className="bg-blue-600 p-2 rounded-lg">
+              <FileText className="w-7 h-7 text-white" />
+            </div>
+            Executive Summary
+          </h2>
+          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-blue-600 p-6 rounded-xl shadow-sm">
+            <p className="text-gray-700 leading-relaxed text-lg">
+              This guide explains three fundamental API authentication methods: <strong>Basic Authentication</strong>, 
+              <strong> Bearer Tokens</strong>, and <strong>JWTs</strong>. Each method solves the challenge of stateless 
+              HTTP by proving user identity on every request. Choose the right method based on your security requirements, 
+              scalability needs, and infrastructure complexity.
+            </p>
+          </div>
+        </section>
+
+        {/* The Core Problem */}
+        <section className="bg-gradient-to-br from-white to-amber-50 rounded-2xl shadow-xl p-8 mb-8 print:shadow-none print:mb-4 print:break-inside-avoid border border-amber-100">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+            <div className="bg-amber-500 p-2 rounded-lg">
+              <Target className="w-7 h-7 text-white" />
+            </div>
+            The Core Problem
+          </h2>
+          <div className="space-y-4">
+            <div className="bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-amber-500 p-6 rounded-xl shadow-sm">
+              <h3 className="font-bold text-amber-900 mb-2 text-xl flex items-center gap-2">
+                <Server className="w-5 h-5" />
+                HTTP is Stateless
+              </h3>
+              <p className="text-gray-700 text-lg">
+                Like a drive-thru window that forgets each customer, HTTP doesn't remember previous requests. 
+                You must prove your identity every single time.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-5 rounded-xl shadow-md border border-green-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <CheckCircle className="w-5 h-5 text-green-600" />
+                  <h4 className="font-semibold text-green-900">Authentication</h4>
+                </div>
+                <p className="text-sm text-gray-700">Who are you?</p>
+              </div>
+              <div className="bg-gradient-to-br from-purple-50 to-violet-50 p-5 rounded-xl shadow-md border border-purple-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <Key className="w-5 h-5 text-purple-600" />
+                  <h4 className="font-semibold text-purple-900">Authorization</h4>
+                </div>
+                <p className="text-sm text-gray-700">What can you do?</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Method 1: Basic Authentication */}
+        <section className="bg-gradient-to-br from-white to-red-50 rounded-2xl shadow-xl p-8 mb-8 print:shadow-none print:mb-4 print:break-inside-avoid border border-red-100">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+            <div className="bg-red-600 p-2 rounded-lg">
+              <Lock className="w-7 h-7 text-white" />
+            </div>
+            1. Basic Authentication
+          </h2>
+          
+          <div className="space-y-4">
+            <div className="bg-gray-50 p-4 rounded-lg">
+              <h3 className="font-semibold text-gray-900 mb-2">How It Works</h3>
+              <ol className="list-decimal list-inside space-y-1 text-gray-700">
+                <li>Join username and password with colon: <code className="bg-gray-200 px-2 py-1 rounded text-sm">username:password</code></li>
+                <li>Encode with Base64</li>
+                <li>Send in header: <code className="bg-gray-200 px-2 py-1 rounded text-sm">Authorization: Basic &lt;encoded&gt;</code></li>
+              </ol>
+            </div>
+
+            <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded">
+              <h3 className="font-bold text-red-900 mb-2 flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5" />
+                Critical Warning
+              </h3>
+              <p className="text-gray-700 mb-2">
+                <strong>Base64 is NOT encryption</strong> — it's just encoding. Anyone can decode it in seconds.
+              </p>
+              <p className="text-gray-700">
+                Over plain HTTP, you're broadcasting your password in readable form. Only use with HTTPS.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <h4 className="font-semibold text-green-700 mb-2 flex items-center gap-1">
+                  <CheckCircle className="w-4 h-4" /> Pros
+                </h4>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li>• Simple to implement</li>
+                  <li>• No token management</li>
+                  <li>• Works everywhere</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold text-red-700 mb-2 flex items-center gap-1">
+                  <XCircle className="w-4 h-4" /> Cons
+                </h4>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li>• Sends credentials every request</li>
+                  <li>• Hard to revoke</li>
+                  <li>• Can appear in logs</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="bg-blue-50 p-4 rounded-lg">
+              <h4 className="font-semibold text-blue-900 mb-2">When to Use</h4>
+              <p className="text-sm text-gray-700">✅ Internal tools, local development, trusted machine-to-machine communication</p>
+              <p className="text-sm text-gray-700">❌ Public-facing APIs, production services</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Method 2: Bearer Tokens */}
+        <section className="bg-gradient-to-br from-white to-orange-50 rounded-2xl shadow-xl p-8 mb-8 print:shadow-none print:mb-4 print:break-inside-avoid border border-orange-100">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+            <div className="bg-orange-600 p-2 rounded-lg">
+              <Key className="w-7 h-7 text-white" />
+            </div>
+            2. Bearer Token (Opaque Tokens)
+          </h2>
+
+          <div className="space-y-4">
+            <div className="bg-orange-50 border-l-4 border-orange-500 p-4 rounded">
+              <h3 className="font-bold text-orange-900 mb-2">Key Distinction</h3>
+              <p className="text-gray-700">
+                <strong>Bearer</strong> = the transport envelope (delivery method)<br/>
+                <strong>Token</strong> = the content inside (can be any format)
+              </p>
+            </div>
+
+            <div className="bg-gray-50 p-4 rounded-lg">
+              <h3 className="font-semibold text-gray-900 mb-2">How It Works</h3>
+              <ol className="list-decimal list-inside space-y-2 text-gray-700">
+                <li>Client authenticates once with credentials</li>
+                <li>Server validates and generates random token</li>
+                <li>Server stores token in database</li>
+                <li>Client sends token: <code className="bg-gray-200 px-2 py-1 rounded text-sm">Authorization: Bearer &lt;token&gt;</code></li>
+                <li>Server checks database on every request</li>
+              </ol>
+            </div>
+
+            <div className="bg-purple-50 p-5 rounded-xl shadow-sm border border-purple-200">
+              <h3 className="font-semibold text-purple-900 mb-2 flex items-center gap-2">
+                <Database className="w-5 h-5" />
+                Opaque Token Characteristics
+              </h3>
+              <ul className="text-sm text-gray-700 space-y-1">
+                <li>• Random identifier (no embedded data)</li>
+                <li>• Requires database lookup every request</li>
+                <li>• Easily revocable (delete from DB)</li>
+                <li>• Needs shared storage for horizontal scaling</li>
+              </ul>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <h4 className="font-semibold text-green-700 mb-2 flex items-center gap-1">
+                  <CheckCircle className="w-4 h-4" /> Pros
+                </h4>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li>• No password reuse</li>
+                  <li>• Easy revocation</li>
+                  <li>• Expiration control</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold text-red-700 mb-2 flex items-center gap-1">
+                  <XCircle className="w-4 h-4" /> Cons
+                </h4>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li>• DB lookup each request</li>
+                  <li>• Shared storage needed</li>
+                  <li>• Performance bottleneck</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Method 3: JWT */}
+        <section className="bg-gradient-to-br from-white to-green-50 rounded-2xl shadow-xl p-8 mb-8 print:shadow-none print:mb-4 border border-green-100">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+            <div className="bg-green-600 p-2 rounded-lg">
+              <Shield className="w-7 h-7 text-white" />
+            </div>
+            3. JWT (JSON Web Tokens)
+          </h2>
+
+          <div className="space-y-4">
+            <div className="bg-green-50 border-l-4 border-green-600 p-4 rounded">
+              <h3 className="font-bold text-green-900 mb-2">Self-Contained Tokens</h3>
+              <p className="text-gray-700">
+                JWTs include data inside the token itself. No database lookup needed for verification.
+              </p>
+            </div>
+
+            <div className="bg-gray-50 p-4 rounded-lg print:break-inside-avoid">
+              <h3 className="font-semibold text-gray-900 mb-3">JWT Structure: Three Parts</h3>
+              
+              <div className="space-y-3">
+                <div className="border-l-4 border-blue-500 pl-4">
+                  <h4 className="font-semibold text-blue-900">1. HEADER</h4>
+                  <p className="text-sm text-gray-700">Algorithm and token type</p>
+                  <code className="text-xs bg-gray-200 px-2 py-1 rounded block mt-1">{'{ "alg": "HS256", "typ": "JWT" }'}</code>
+                </div>
+
+                <div className="border-l-4 border-purple-500 pl-4">
+                  <h4 className="font-semibold text-purple-900">2. PAYLOAD (Claims)</h4>
+                  <p className="text-sm text-gray-700">User data: sub, exp, iat, custom claims</p>
+                  <code className="text-xs bg-gray-200 px-2 py-1 rounded block mt-1">{'{ "sub": "user123", "exp": 1234567890 }'}</code>
+                  <p className="text-xs text-red-600 mt-1">⚠️ Base64 encoded, NOT encrypted — anyone can read it!</p>
+                </div>
+
+                <div className="border-l-4 border-green-500 pl-4">
+                  <h4 className="font-semibold text-green-900">3. SIGNATURE</h4>
+                  <p className="text-sm text-gray-700">Cryptographic hash ensures tamper-proof integrity</p>
+                  <code className="text-xs bg-gray-200 px-2 py-1 rounded block mt-1">HMACSHA256(header + payload, secret)</code>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded print:break-inside-avoid">
+              <h3 className="font-bold text-red-900 mb-2 flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5" />
+                Never Store Sensitive Data in JWT
+              </h3>
+              <p className="text-gray-700">
+                ❌ Passwords, SSNs, credit cards, private keys<br/>
+                ✅ User ID, roles, public metadata
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 print:break-inside-avoid">
+              <div>
+                <h4 className="font-semibold text-green-700 mb-2 flex items-center gap-1">
+                  <CheckCircle className="w-4 h-4" /> Advantages
+                </h4>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li>• No DB lookup (5-10× faster)</li>
+                  <li>• Stateless verification</li>
+                  <li>• Horizontal scaling</li>
+                  <li>• Independent server validation</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold text-red-700 mb-2 flex items-center gap-1">
+                  <XCircle className="w-4 h-4" /> Trade-offs
+                </h4>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  <li>• Difficult to revoke</li>
+                  <li>• Requires token blacklist</li>
+                  <li>• Need refresh token flow</li>
+                  <li>• Larger payload size</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="bg-blue-50 p-5 rounded-xl shadow-sm border border-blue-200">
+              <h3 className="font-semibold text-blue-900 mb-2 flex items-center gap-2">
+                <Zap className="w-5 h-5" />
+                Best Practice: Dual Token Pattern
+              </h3>
+              <div className="grid grid-cols-2 gap-3 mt-2">
+                <div className="bg-white p-3 rounded-lg shadow-sm">
+                  <h4 className="font-semibold text-sm text-blue-900">Access Token</h4>
+                  <p className="text-xs text-gray-700">Short-lived (15 min)</p>
+                </div>
+                <div className="bg-white p-3 rounded-lg shadow-sm">
+                  <h4 className="font-semibold text-sm text-blue-900">Refresh Token</h4>
+                  <p className="text-xs text-gray-700">Long-lived, stored in DB, revocable</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gray-50 p-4 rounded-lg print:break-inside-avoid">
+              <h3 className="font-semibold text-gray-900 mb-2">Signing Algorithms</h3>
+              <div className="space-y-2">
+                <div className="flex items-start gap-3">
+                  <div className="bg-yellow-100 px-3 py-1 rounded font-mono text-sm">HS256</div>
+                  <div className="flex-1">
+                    <p className="text-sm text-gray-700"><strong>Symmetric:</strong> One secret for signing & verifying</p>
+                    <p className="text-xs text-gray-600">Like a house key — simple, fast, single service</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="bg-green-100 px-3 py-1 rounded font-mono text-sm">RS256</div>
+                  <div className="flex-1">
+                    <p className="text-sm text-gray-700"><strong>Asymmetric:</strong> Private key signs, public key verifies</p>
+                    <p className="text-xs text-gray-600">Like a mailbox — best for microservices</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Security Best Practices */}
+        <section className="bg-gradient-to-br from-white to-red-50 rounded-2xl shadow-xl p-8 mb-8 print:shadow-none print:mb-4 border border-red-100">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+            <div className="bg-red-600 p-2 rounded-lg">
+              <AlertTriangle className="w-7 h-7 text-white" />
+            </div>
+            Security Best Practices
+          </h2>
+
+          <div className="space-y-3">
+            <div className="bg-red-50 border-l-4 border-red-600 p-4 rounded print:break-inside-avoid">
+              <h3 className="font-bold text-red-900 mb-2">1. Always Use HTTPS</h3>
+              <p className="text-sm text-gray-700">
+                Required for ALL methods. HTTPS encrypts the entire request including headers. No exceptions.
+              </p>
+            </div>
+
+            <div className="bg-orange-50 border-l-4 border-orange-600 p-4 rounded print:break-inside-avoid">
+              <h3 className="font-bold text-orange-900 mb-2">2. Token Storage</h3>
+              <div className="text-sm text-gray-700 space-y-1">
+                <p><strong>localStorage:</strong> ❌ Vulnerable to XSS attacks</p>
+                <p><strong>HTTP-only Cookies:</strong> ✅ Safe from XSS, use with SameSite=strict/lax</p>
+              </div>
+            </div>
+
+            <div className="bg-yellow-50 border-l-4 border-yellow-600 p-4 rounded print:break-inside-avoid">
+              <h3 className="font-bold text-yellow-900 mb-2">3. Appropriate Expiration</h3>
+              <p className="text-sm text-gray-700">
+                Short-lived access tokens + long-lived refresh tokens. Never create year-long JWTs.
+              </p>
+            </div>
+
+            <div className="bg-purple-50 border-l-4 border-purple-600 p-4 rounded print:break-inside-avoid">
+              <h3 className="font-bold text-purple-900 mb-2">4. Never Roll Your Own Crypto</h3>
+              <p className="text-sm text-gray-700">
+                Use established libraries: jsonwebtoken (Node), PyJWT (Python). They're tested and audited.
+              </p>
+            </div>
+
+            <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded print:break-inside-avoid">
+              <h3 className="font-bold text-blue-900 mb-2">5. Algorithm Verification</h3>
+              <p className="text-sm text-gray-700">
+                Always whitelist expected algorithms. Prevent algorithm confusion attacks (e.g., changing alg to "none").
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Decision Framework */}
+        <section className="bg-gradient-to-br from-white to-indigo-50 rounded-2xl shadow-xl p-8 mb-8 print:shadow-none print:mb-4 print:break-inside-avoid border border-indigo-100">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+            <div className="bg-indigo-600 p-2 rounded-lg">
+              <TrendingUp className="w-7 h-7 text-white" />
+            </div>
+            Decision Framework
+          </h2>
+          
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="bg-gray-100">
+                  <th className="border border-gray-300 p-3 text-left">Use Case</th>
+                  <th className="border border-gray-300 p-3 text-left">Recommended Method</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="border border-gray-300 p-3">Internal tool / Local dev</td>
+                  <td className="border border-gray-300 p-3 bg-green-50">✅ Basic Auth (over HTTPS)</td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 p-3">Simple app, easy revocation</td>
+                  <td className="border border-gray-300 p-3 bg-green-50">✅ Opaque Bearer Tokens</td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 p-3">Scalable API (multiple servers)</td>
+                  <td className="border border-gray-300 p-3 bg-green-50">✅ JWT (short-lived + refresh)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="bg-blue-50 p-4 rounded-lg mt-4">
+            <p className="text-sm text-gray-700 font-semibold">
+              Rule of Thumb: Match auth complexity to app complexity. Don't use JWTs just because they're trendy.
+            </p>
+          </div>
+        </section>
+
+        {/* Comparison Table */}
+        <section className="bg-gradient-to-br from-white to-slate-50 rounded-2xl shadow-xl p-8 mb-8 print:shadow-none print:mb-4 print:break-before-page border border-slate-200">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+            <div className="bg-slate-700 p-2 rounded-lg">
+              <Code className="w-7 h-7 text-white" />
+            </div>
+            Quick Comparison
+          </h2>
+          
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="bg-gray-800 text-white">
+                  <th className="border border-gray-600 p-3 text-left">Method</th>
+                  <th className="border border-gray-600 p-3 text-left">Key Trait</th>
+                  <th className="border border-gray-600 p-3 text-left">Pros</th>
+                  <th className="border border-gray-600 p-3 text-left">Cons</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="border border-gray-300 p-3 font-semibold">Basic Auth</td>
+                  <td className="border border-gray-300 p-3">Sends credentials each time</td>
+                  <td className="border border-gray-300 p-3 text-green-700">Simple</td>
+                  <td className="border border-gray-300 p-3 text-red-700">Repeats creds, hard to revoke</td>
+                </tr>
+                <tr className="bg-gray-50">
+                  <td className="border border-gray-300 p-3 font-semibold">Bearer (Opaque)</td>
+                  <td className="border border-gray-300 p-3">Random token, server-stored</td>
+                  <td className="border border-gray-300 p-3 text-green-700">Easy to revoke</td>
+                  <td className="border border-gray-300 p-3 text-red-700">DB lookup each request</td>
+                </tr>
+                <tr>
+                  <td className="border border-gray-300 p-3 font-semibold">JWT</td>
+                  <td className="border border-gray-300 p-3">Self-contained signed token</td>
+                  <td className="border border-gray-300 p-3 text-green-700">Fast, stateless</td>
+                  <td className="border border-gray-300 p-3 text-red-700">Hard to revoke, not private</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Common Mistakes */}
+        <section className="bg-white rounded-xl shadow-md p-8 mb-8 print:shadow-none print:mb-4 print:break-inside-avoid">
+          <h2 className="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <XCircle className="w-6 h-6 text-red-600" />
+            ❌ Common Mistakes to Avoid
+          </h2>
+          
+          <div className="grid grid-cols-1 gap-3">
+            <div className="bg-red-50 p-3 rounded-lg border border-red-200">
+              <p className="text-sm text-gray-700">❌ Sending Basic Auth over HTTP</p>
+            </div>
+            <div className="bg-red-50 p-3 rounded-lg border border-red-200">
+              <p className="text-sm text-gray-700">❌ Storing JWTs in localStorage</p>
+            </div>
+            <div className="bg-red-50 p-3 rounded-lg border border-red-200">
+              <p className="text-sm text-gray-700">❌ Putting sensitive data inside JWT payload</p>
+            </div>
+            <div className="bg-red-50 p-3 rounded-lg border border-red-200">
+              <p className="text-sm text-gray-700">❌ Using never-expiring tokens</p>
+            </div>
+            <div className="bg-red-50 p-3 rounded-lg border border-red-200">
+              <p className="text-sm text-gray-700">❌ Confusing Bearer scheme with Bearer token</p>
+            </div>
+            <div className="bg-red-50 p-3 rounded-lg border border-red-200">
+              <p className="text-sm text-gray-700">❌ Rolling your own crypto</p>
+            </div>
+            <div className="bg-red-50 p-3 rounded-lg border border-red-200">
+              <p className="text-sm text-gray-700">❌ Not enforcing algorithm whitelisting</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="text-center text-gray-500 text-sm mt-12 pt-8 border-t border-gray-200 print:mt-6">
+          <p className="font-semibold text-gray-700">API Authentication Guide</p>
+          <p className="mt-2 text-xs">For production use, always consult official documentation and security best practices.</p>
+        </footer>
+
+      </div>
+
+      {/* Print Styles */}
+      <style>{`
+        @media print {
+          @page {
+            margin: 1cm;
+            size: A4;
+          }
+          body {
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+          }
+          .print\\:break-before-page {
+            break-before: page;
+          }
+          .print\\:break-inside-avoid {
+            break-inside: avoid;
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
